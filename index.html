@@ -1,0 +1,517 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<link rel="icon" href="data:,">
+<title>QUENNE OS — iPad Edition</title>
+<style>
+* { box-sizing: border-box; }
+html { margin: 0; padding: 0; }
+body {
+  margin: 0;
+  padding: 0 0 28px 0;
+  background: #071733;
+  color: #ffffff;
+  font-family: -apple-system, "Helvetica Neue", Helvetica, Arial, sans-serif;
+  -webkit-text-size-adjust: 100%;
+}
+.wrap { max-width: 1100px; margin: 0 auto; padding: 18px 16px 0 16px; }
+
+/* ---------- Masthead ---------- */
+.masthead { text-align: center; padding: 14px 8px 16px 8px; border-bottom: 4px solid #d4af37; }
+.shield {
+  display: block;
+  width: 84px; height: 96px;
+  margin: 0 auto 10px auto;
+  background: #0e2a5c;
+  border: 4px solid #d4af37;
+  border-radius: 14px 14px 42px 42px;
+  color: #f2c94c;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 52px; font-weight: bold;
+  line-height: 88px; text-align: center;
+}
+.os-name {
+  margin: 0;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 64px; line-height: 1.05; font-weight: bold;
+  color: #f2c94c; letter-spacing: 2px;
+}
+.os-sub { margin: 8px 0 0 0; font-size: 22px; font-weight: bold; color: #ffffff; }
+.os-sub-jp { margin: 2px 0 0 0; font-size: 19px; color: #c9d6f2; }
+.proud { margin: 14px 0 0 0; font-size: 24px; font-weight: bold; color: #ffffff; }
+.proud-jp { margin: 2px 0 0 0; font-size: 19px; color: #c9d6f2; }
+
+/* ---------- Clock ---------- */
+.clockbox { text-align: center; padding: 18px 8px 8px 8px; }
+.clock {
+  font-size: 120px; line-height: 1; font-weight: bold; color: #ffffff;
+  font-family: -apple-system, "Helvetica Neue", Helvetica, Arial, sans-serif;
+}
+.clock-sec { font-size: 44px; color: #f2c94c; font-weight: bold; }
+.date-en { margin-top: 10px; font-size: 26px; font-weight: bold; }
+.date-jp { margin-top: 2px; font-size: 22px; color: #c9d6f2; }
+
+/* ---------- Section labels ---------- */
+.sec-label { margin: 22px 0 8px 0; font-size: 20px; font-weight: bold; color: #f2c94c; letter-spacing: 1px; }
+.sec-label span { color: #c9d6f2; font-weight: normal; letter-spacing: 0; }
+
+/* ---------- Tsunami ---------- */
+.tsunami {
+  border-radius: 14px; padding: 18px 16px; text-align: center;
+  border: 3px solid #ffffff;
+}
+.tsunami-calm { background: #0d7a3e; }
+.tsunami-warn { background: #b00020; }
+.tsunami-unknown { background: #33415e; }
+.tsunami-big { font-size: 36px; font-weight: bold; line-height: 1.2; }
+.tsunami-jp { font-size: 24px; font-weight: bold; margin-top: 4px; }
+.tsunami-detail { font-size: 21px; margin-top: 8px; line-height: 1.4; }
+.tsunami-count { font-size: 56px; font-weight: bold; margin-top: 8px; line-height: 1.1; }
+
+/* ---------- Weather ---------- */
+.weather {
+  background: #0e2a5c; border: 3px solid #d4af37; border-radius: 14px;
+  padding: 14px 18px;
+  display: -webkit-flex; display: flex;
+  -webkit-align-items: center; align-items: center;
+  -webkit-flex-wrap: wrap; flex-wrap: wrap;
+}
+.wx-temp { font-size: 76px; font-weight: bold; line-height: 1; margin-right: 22px; }
+.wx-text { font-size: 28px; font-weight: bold; line-height: 1.3; }
+.wx-text-jp { font-size: 22px; color: #c9d6f2; font-weight: normal; }
+.wx-fail { font-size: 22px; line-height: 1.4; }
+
+/* ---------- Doors ---------- */
+.doors {
+  display: -webkit-flex; display: flex;
+  -webkit-flex-wrap: wrap; flex-wrap: wrap;
+  margin: 0 -6px;
+}
+.door {
+  display: block; text-decoration: none; color: #ffffff;
+  background: #122c5e; border: 3px solid #3f5f9e; border-radius: 14px;
+  margin: 6px; padding: 20px 16px;
+  width: 47%; width: calc(50% - 12px);
+  min-height: 110px;
+}
+.door:active { background: #1b3d80; }
+.door-hero {
+  width: 97%; width: calc(100% - 12px);
+  background: #8a6d1c; background: #a8842a;
+  border: 4px solid #f2c94c; color: #ffffff;
+  padding: 28px 20px; min-height: 140px; text-align: center;
+}
+.door-hero:active { background: #c09a35; }
+.door-icon { font-size: 40px; line-height: 1; }
+.door-hero .door-icon { font-size: 52px; }
+.door-name { font-size: 30px; font-weight: bold; line-height: 1.2; margin-top: 6px; }
+.door-hero .door-name { font-size: 42px; }
+.door-jp { font-size: 20px; color: #c9d6f2; margin-top: 4px; line-height: 1.3; }
+.door-hero .door-jp { font-size: 24px; color: #ffffff; }
+.door-desc { font-size: 19px; color: #e8edf9; margin-top: 4px; line-height: 1.35; }
+
+/* ---------- SOS ---------- */
+.sos {
+  margin-top: 26px; background: #b00020; border: 4px solid #ffffff; border-radius: 14px;
+  padding: 20px 16px; text-align: center;
+}
+.sos-big { font-size: 36px; font-weight: bold; line-height: 1.3; }
+.sos-jp { font-size: 23px; font-weight: bold; margin-top: 6px; line-height: 1.4; }
+.sos-call { font-size: 26px; font-weight: bold; margin-top: 10px; line-height: 1.4; }
+.foot { text-align: center; font-size: 18px; color: #8fa3cc; margin-top: 18px; line-height: 1.5; }
+
+@media (max-width: 640px) {
+  .os-name { font-size: 46px; }
+  .clock { font-size: 84px; }
+  .clock-sec { font-size: 32px; }
+  .date-en { font-size: 22px; }
+  .door { width: 97%; width: calc(100% - 12px); }
+  .door-name { font-size: 28px; }
+  .door-hero .door-name { font-size: 34px; }
+  .tsunami-big { font-size: 30px; }
+  .tsunami-count { font-size: 44px; }
+  .wx-temp { font-size: 62px; }
+  .sos-big { font-size: 29px; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- ===== MASTHEAD ===== -->
+  <div class="masthead">
+    <div class="shield">Q</div>
+    <h1 class="os-name">QUENNE OS</h1>
+    <p class="os-sub">QUENNE Initiative</p>
+    <p class="os-sub-jp">クエンネ・イニシアティブ</p>
+    <p class="proud">Our own system, on any old iPad.</p>
+    <p class="proud-jp">どんな古い iPad でも動く、私たち自身のシステム。</p>
+  </div>
+
+  <!-- ===== CLOCK ===== -->
+  <div class="clockbox">
+    <div><span class="clock" id="clock">--:--</span> <span class="clock-sec" id="clocksec">--</span></div>
+    <div class="date-en" id="dateen">Loading date…</div>
+    <div class="date-jp" id="datejp"></div>
+  </div>
+
+  <!-- ===== TSUNAMI WATCH ===== -->
+  <p class="sec-label">TSUNAMI WATCH <span>・ 津波ウォッチ（気象庁）</span></p>
+  <div class="tsunami tsunami-unknown" id="tsunami">
+    <div class="tsunami-big" id="tsunami-big">🌊 CHECKING JMA…</div>
+    <div class="tsunami-jp" id="tsunami-jp">気象庁を確認中…</div>
+    <div class="tsunami-detail" id="tsunami-detail">Watching Tokyo Bay Inner Bay &amp; Sagami Bay / Miura Peninsula ・ 東京湾内湾と相模湾・三浦半島を監視中</div>
+    <div class="tsunami-count" id="tsunami-count" style="display:none;"></div>
+  </div>
+
+  <!-- ===== ASAKA WEATHER ===== -->
+  <p class="sec-label">ASAKA WEATHER <span>・ 朝霞市の天気（埼玉県）</span></p>
+  <div class="weather" id="weather">
+    <div class="wx-fail" id="wx-body">Reading Asaka weather… ・ 朝霞市の天気を読み込み中…</div>
+  </div>
+
+  <!-- ===== THE PROGRAMS ===== -->
+  <p class="sec-label">THE PROGRAMS <span>・ プログラム（タップで開く）</span></p>
+  <div class="doors">
+
+    <a class="door door-hero" href="https://nickjaimes.github.io/SAFEWAY-GUARDIAN/">
+      <div class="door-icon">🛡</div>
+      <div class="door-name">SAFEWAY GUARDIAN</div>
+      <div class="door-jp">セーフウェイ・ガーディアン</div>
+      <div class="door-desc">SOS, tsunami countdown, emergency — the flagship.</div>
+    </a>
+
+    <a class="door" href="https://nickjaimes.github.io/SG-GUARDIAN-STATION/">
+      <div class="door-icon">🚪</div>
+      <div class="door-name">GUARDIAN STATION</div>
+      <div class="door-jp">ガーディアン・ステーション</div>
+      <div class="door-desc">The simple clock post by the door.</div>
+    </a>
+
+    <a class="door" href="https://nickjaimes.github.io/SG-MORNING-BOARD/">
+      <div class="door-icon">🎨</div>
+      <div class="door-name">MORNING BOARD</div>
+      <div class="door-jp">モーニング・ボード</div>
+      <div class="door-desc">The day board — coverage and edit work.</div>
+    </a>
+
+    <a class="door" href="https://nickjaimes.github.io/SG-UNIVERSITY/">
+      <div class="door-icon">🎓</div>
+      <div class="door-name">UNIVERSITY</div>
+      <div class="door-jp">ユニバーシティ</div>
+      <div class="door-desc">SG Web App University — learn the fleet.</div>
+    </a>
+
+    <a class="door" href="https://nickjaimes.github.io/SG-IPAD-FLEET/">
+      <div class="door-icon">⚓</div>
+      <div class="door-name">FLEET DECK</div>
+      <div class="door-jp">フリート・デッキ（全アプリの港）</div>
+      <div class="door-desc">The harbor — every app, one deck.</div>
+    </a>
+
+    <a class="door" href="https://nickjaimes.github.io/SG-IPAD-FLEET/nick-santiago-app-dashboard/">
+      <div class="door-icon">🗂</div>
+      <div class="door-name">APP DASHBOARD</div>
+      <div class="door-jp">アプリ・ダッシュボード</div>
+      <div class="door-desc">All apps at a glance.</div>
+    </a>
+
+    <a class="door" href="https://nickjaimes.github.io/SG-IPAD-FLEET/quenne-initiative/">
+      <div class="door-icon">🏛</div>
+      <div class="door-name">QUENNE INITIATIVE</div>
+      <div class="door-jp">クエンネ・イニシアティブ</div>
+      <div class="door-desc">The Initiative's own home.</div>
+    </a>
+
+    <a class="door" href="https://nickjaimes.github.io/SG-IPAD-FLEET/quenne-initiative-all-apps-lineup/">
+      <div class="door-icon">🎖</div>
+      <div class="door-name">ALL APPS LINEUP</div>
+      <div class="door-jp">全アプリ・ラインナップ</div>
+      <div class="door-desc">The whole fleet, in order.</div>
+    </a>
+
+    <a class="door" href="https://nickjaimes.github.io/SG-IPAD-FLEET/sg-elibrary/">
+      <div class="door-icon">📚</div>
+      <div class="door-name">SG eLIBRARY</div>
+      <div class="door-jp">SG 電子図書館</div>
+      <div class="door-desc">The library of our works.</div>
+    </a>
+
+    <a class="door" href="https://nickjaimes.github.io/SG-IPAD-FLEET/sg-map/">
+      <div class="door-icon">🗺</div>
+      <div class="door-name">SG MAP</div>
+      <div class="door-jp">SG マップ</div>
+      <div class="door-desc">Maps for the fleet.</div>
+    </a>
+
+    <a class="door" href="https://nickjaimes.github.io/SG-IPAD-FLEET/sg-ai-band-first-edition/">
+      <div class="door-icon">🎤</div>
+      <div class="door-name">SG AI BAND</div>
+      <div class="door-jp">SG AI バンド</div>
+      <div class="door-desc">The band — instant songs, live.</div>
+    </a>
+
+  </div>
+
+  <!-- ===== SOS ===== -->
+  <div class="sos">
+    <div class="sos-big">🆘 POLICE 110 &nbsp;·&nbsp; FIRE / AMBULANCE 119</div>
+    <div class="sos-jp">警察 110番 ・ 消防／救急 119番</div>
+    <div class="sos-call">In danger: call out loudly — TASUKETE!<br>危険なときは大きな声で「助けて！」</div>
+  </div>
+
+  <p class="foot">QUENNE OS — iPad Edition ・ Tsunami data: Japan Meteorological Agency (JMA) ・ Weather: Open-Meteo, Asaka City</p>
+
+</div>
+
+<script>
+function pad2(n) { return (n < 10 ? "0" : "") + n; }
+
+/* ================= CLOCK ================= */
+var DAYS_EN = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+var MONTHS_EN = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+var DAYS_JP = ["日曜日", "月曜日", "火曜日", "水曜日", "木曜日", "金曜日", "土曜日"];
+
+function tickClock() {
+  var now = new Date();
+  var el = document.getElementById("clock");
+  if (el) { el.innerHTML = pad2(now.getHours()) + ":" + pad2(now.getMinutes()); }
+  var es = document.getElementById("clocksec");
+  if (es) { es.innerHTML = ":" + pad2(now.getSeconds()); }
+  var de = document.getElementById("dateen");
+  if (de) { de.innerHTML = DAYS_EN[now.getDay()] + ", " + MONTHS_EN[now.getMonth()] + " " + now.getDate() + ", " + now.getFullYear(); }
+  var dj = document.getElementById("datejp");
+  if (dj) { dj.innerHTML = now.getFullYear() + "年" + (now.getMonth() + 1) + "月" + now.getDate() + "日（" + DAYS_JP[now.getDay()] + "）"; }
+  updateCountdown(now);
+}
+setInterval(tickClock, 1000);
+
+/* ================= TSUNAMI (JMA) ================= */
+var tsunamiArrival = null; /* Date object of first arrival, when active */
+
+function setTsunami(mode, big, jp, detail, arrival) {
+  var box = document.getElementById("tsunami");
+  if (!box) { return; }
+  box.className = "tsunami " + mode;
+  document.getElementById("tsunami-big").innerHTML = big;
+  document.getElementById("tsunami-jp").innerHTML = jp;
+  document.getElementById("tsunami-detail").innerHTML = detail;
+  tsunamiArrival = arrival || null;
+  var c = document.getElementById("tsunami-count");
+  if (tsunamiArrival) { c.style.display = "block"; } else { c.style.display = "none"; c.innerHTML = ""; }
+}
+
+function updateCountdown(now) {
+  if (!tsunamiArrival) { return; }
+  var c = document.getElementById("tsunami-count");
+  if (!c) { return; }
+  var diff = Math.floor((tsunamiArrival.getTime() - now.getTime()) / 1000);
+  if (diff <= 0) { c.innerHTML = "🌊 ARRIVING NOW — MOVE TO HIGH GROUND"; return; }
+  var h = Math.floor(diff / 3600);
+  var m = Math.floor((diff - h * 3600) / 60);
+  var s = diff - h * 3600 - m * 60;
+  c.innerHTML = "⏱ " + pad2(h) + ":" + pad2(m) + ":" + pad2(s) + " TO ARRIVAL";
+}
+
+function checkedLine() {
+  var now = new Date();
+  return "Checked " + pad2(now.getHours()) + ":" + pad2(now.getMinutes()) + " ・ " + pad2(now.getHours()) + "時" + pad2(now.getMinutes()) + "分 確認済み";
+}
+
+function tsunamiFail() {
+  setTsunami("tsunami-unknown",
+    "🌊 TSUNAMI WATCH — JMA FEED NOT READABLE",
+    "津波ウォッチ — 気象庁の情報を読めませんでした",
+    "Will try again in 2 minutes. ・ 2分後に再確認します。", null);
+}
+
+/* Fetch one tsunami bulletin XML and look for our two coasts. */
+function checkBulletin(url, done) {
+  var xhr = new XMLHttpRequest();
+  xhr.open("GET", url, true);
+  xhr.onreadystatechange = function () {
+    if (xhr.readyState !== 4) { return; }
+    if (xhr.status !== 200) { done(null); return; }
+    try {
+      var xml = xhr.responseXML;
+      if (!xml && xhr.responseText) {
+        var p = new DOMParser();
+        xml = p.parseFromString(xhr.responseText, "text/xml");
+      }
+      if (!xml) { done(null); return; }
+      var areas = xml.getElementsByTagName("Area");
+      var found = null;
+      for (var i = 0; i < areas.length; i++) {
+        var names = areas[i].getElementsByTagName("Name");
+        var areaName = "";
+        if (names.length > 0) { areaName = names[0].textContent || ""; }
+        if (areaName.indexOf("東京湾内湾") !== -1 || areaName.indexOf("相模湾") !== -1) {
+          var kind = "";
+          var kinds = areas[i].getElementsByTagName("Kind");
+          if (kinds.length > 0) {
+            var kn = kinds[0].getElementsByTagName("Name");
+            if (kn.length > 0) { kind = kn[0].textContent || ""; }
+          }
+          if (!kind) { kind = "津波情報"; }
+          var arrival = null;
+          var fh = areas[i].getElementsByTagName("FirstHeight");
+          if (fh.length > 0) {
+            var at = fh[0].getElementsByTagName("ArrivalTime");
+            if (at.length > 0 && at[0].textContent) { arrival = new Date(at[0].textContent); }
+          }
+          if (!found || (arrival && (!found.arrival || arrival.getTime() < found.arrival.getTime()))) {
+            found = { area: areaName, kind: kind, arrival: arrival };
+          }
+        }
+      }
+      done(found);
+    } catch (e) { done(null); }
+  };
+  try { xhr.send(null); } catch (e2) { done(null); }
+}
+
+function checkTsunami() {
+  var xhr = new XMLHttpRequest();
+  xhr.open("GET", "https://www.data.jma.go.jp/developer/xml/feed/eqvol.xml", true);
+  xhr.onreadystatechange = function () {
+    if (xhr.readyState !== 4) { return; }
+    if (xhr.status !== 200) { tsunamiFail(); return; }
+    try {
+      var text = xhr.responseText || "";
+      var xml = xhr.responseXML;
+      var links = [];
+      if (xml) {
+        var entries = xml.getElementsByTagName("entry");
+        for (var i = 0; i < entries.length; i++) {
+          var t = entries[i].getElementsByTagName("title");
+          var title = (t.length > 0) ? (t[0].textContent || "") : "";
+          var ls = entries[i].getElementsByTagName("link");
+          var href = "";
+          for (var j = 0; j < ls.length; j++) {
+            var h = ls[j].getAttribute("href");
+            if (h) { href = h; break; }
+          }
+          if (href && (title.indexOf("津波") !== -1 || href.indexOf("tsunami") !== -1 || href.indexOf("VTSE") !== -1)) {
+            links.push(href);
+          }
+        }
+      }
+      if (links.length === 0 && text.indexOf("津波") !== -1) {
+        /* Fallback: scan raw text for bulletin links. */
+        var parts = text.split("href=\"");
+        for (var k = 1; k < parts.length; k++) {
+          var end = parts[k].indexOf("\"");
+          if (end > 0) {
+            var u = parts[k].substring(0, end);
+            if (u.indexOf("VTSE") !== -1) { links.push(u); }
+          }
+        }
+      }
+      if (links.length === 0) {
+        setTsunami("tsunami-calm",
+          "🌊 NO TSUNAMI WARNING — JMA",
+          "津波警報はありません — 気象庁",
+          "Watching Tokyo Bay &amp; Sagami Bay ・ " + checkedLine() + " ・ 東京湾内湾と相模湾・三浦半島を監視中", null);
+        return;
+      }
+      /* Check bulletins one by one; first hit for our coasts wins. */
+      var idx = 0;
+      var best = null;
+      function next() {
+        if (idx >= links.length || idx >= 4) {
+          if (best) {
+            var when = "";
+            if (best.arrival) {
+              when = " ・ First arrival / 第1波到達予想: " + pad2(best.arrival.getHours()) + ":" + pad2(best.arrival.getMinutes());
+            }
+            setTsunami("tsunami-warn",
+              "🌊 TSUNAMI — " + best.kind,
+              "津波情報 — " + best.area,
+              "Official JMA bulletin" + when + " ・ " + checkedLine() + " ・ 気象庁の公式情報です。今すぐ高い場所へ。",
+              best.arrival);
+          } else {
+            setTsunami("tsunami-calm",
+              "🌊 NO TSUNAMI WARNING — JMA",
+              "津波警報はありません — 気象庁",
+              "A tsunami bulletin is out for other coasts; none for Tokyo Bay or Sagami Bay. ・ " + checkedLine(),
+              null);
+          }
+          return;
+        }
+        checkBulletin(links[idx], function (res) {
+          if (res) { best = res; }
+          idx = idx + 1;
+          if (best && best.arrival) { next(); } else { next(); }
+        });
+      }
+      next();
+    } catch (e) { tsunamiFail(); }
+  };
+  try { xhr.send(null); } catch (e2) { tsunamiFail(); }
+}
+checkTsunami();
+setInterval(checkTsunami, 120000);
+
+/* ================= ASAKA WEATHER (Open-Meteo) ================= */
+function wxWords(code) {
+  if (code === 0) { return ["Clear sky", "快晴"]; }
+  if (code === 1) { return ["Mainly clear", "晴れ"]; }
+  if (code === 2) { return ["Partly cloudy", "晴れ時々くもり"]; }
+  if (code === 3) { return ["Cloudy", "くもり"]; }
+  if (code === 45 || code === 48) { return ["Fog", "霧"]; }
+  if (code === 51 || code === 53 || code === 55) { return ["Drizzle", "霧雨"]; }
+  if (code === 56 || code === 57) { return ["Freezing drizzle", "着氷性の霧雨"]; }
+  if (code === 61) { return ["Light rain", "小雨"]; }
+  if (code === 63) { return ["Rain", "雨"]; }
+  if (code === 65) { return ["Heavy rain", "強い雨"]; }
+  if (code === 66 || code === 67) { return ["Freezing rain", "着氷性の雨"]; }
+  if (code === 71) { return ["Light snow", "小雪"]; }
+  if (code === 73) { return ["Snow", "雪"]; }
+  if (code === 75) { return ["Heavy snow", "大雪"]; }
+  if (code === 77) { return ["Snow grains", "雪あられ"]; }
+  if (code === 80) { return ["Light showers", "にわか雨"]; }
+  if (code === 81) { return ["Showers", "にわか雨"]; }
+  if (code === 82) { return ["Violent showers", "激しいにわか雨"]; }
+  if (code === 85 || code === 86) { return ["Snow showers", "にわか雪"]; }
+  if (code === 95) { return ["Thunderstorm", "雷雨"]; }
+  if (code === 96 || code === 99) { return ["Thunderstorm with hail", "ひょうを伴う雷雨"]; }
+  return ["—", "—"];
+}
+
+function weatherFail() {
+  var b = document.getElementById("wx-body");
+  if (b) { b.innerHTML = "Weather could not be read — will try again soon. ・ 天気を読み込めませんでした。しばらくして再確認します。"; }
+}
+
+function checkWeather() {
+  var xhr = new XMLHttpRequest();
+  var url = "https://api.open-meteo.com/v1/forecast?latitude=35.7973&longitude=139.5939&current=temperature_2m,weather_code&timezone=Asia%2FTokyo";
+  xhr.open("GET", url, true);
+  xhr.onreadystatechange = function () {
+    if (xhr.readyState !== 4) { return; }
+    if (xhr.status !== 200) { weatherFail(); return; }
+    try {
+      var data = JSON.parse(xhr.responseText);
+      var temp = Math.round(data.current.temperature_2m);
+      var words = wxWords(data.current.weather_code);
+      var box = document.getElementById("weather");
+      if (box) {
+        box.innerHTML = "<div class=\"wx-temp\">" + temp + "°C</div>" +
+          "<div><div class=\"wx-text\">" + words[0] + "</div>" +
+          "<div class=\"wx-text-jp\">" + words[1] + " ・ 朝霞市</div></div>";
+      }
+    } catch (e) { weatherFail(); }
+  };
+  try { xhr.send(null); } catch (e2) { weatherFail(); }
+}
+checkWeather();
+setInterval(checkWeather, 900000);
+
+tickClock();
+</script>
+</body>
+</html>
