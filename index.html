@@ -138,6 +138,13 @@ body {
   .wx-temp { font-size: 62px; }
   .sos-big { font-size: 29px; }
 }
+
+      /* ——— The field film (seated Dec 18, 2026, founder's order) ———
+         Founder pattern: frame wrapper width:100% with a px cap, the video
+         at width:100% of the frame; never vw inside a padded container. */
+      .qos-film-frame { width: 100%; max-width: 430px; margin: 18px auto 0; line-height: 0; }
+      .qos-film-screen { width: 100%; max-width: 100%; height: auto; aspect-ratio: 9 / 16; display: block; margin: 0 auto; border: 2px solid #d4af37; border-radius: 14px; background: #000; }
+      .qos-film-cap { text-align: center; margin: 12px auto 0; max-width: 430px; font-size: 19px; color: #ffffff; }
 </style>
 </head>
 <body>
@@ -152,6 +159,12 @@ body {
     <p class="proud">Our own system, on any old iPad.</p>
     <p class="proud-jp">どんな古い iPad でも動く、私たち自身のシステム。</p>
   </div>
+
+  <!-- THE FIELD FILM — seated Dec 18, 2026, founder's order -->
+  <section aria-label="The QUENNE AI OS field film">
+    <div class="qos-film-frame"><video class="qos-film-screen" controls playsinline preload="none" poster="assets/quenne-ai-os-field-poster.jpg" src="https://nickjaimes.github.io/QUENNE-FILMS/quenne-ai-os-field.mp4"></video></div>
+    <p class="qos-film-cap">The film — QUENNE AI OS in the field. Ten seconds. Tap to play.</p>
+  </section>
 
   <!-- ===== CLOCK ===== -->
   <div class="clockbox">
