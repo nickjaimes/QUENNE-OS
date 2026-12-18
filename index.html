@@ -3764,6 +3764,7 @@
         window.__qosLang = "en";
         function apply(lang) {
           window.__qosLang = lang;
+          try { localStorage.setItem("quenne-lang", lang); } catch (e) {} /* quenne-lang one-tap */
           document.documentElement.lang = (lang === "jp") ? "ja" : "en";
           var els = document.querySelectorAll("[data-en]");
           for (var i = 0; i < els.length; i++) {
@@ -3790,7 +3791,8 @@
         for (var b = 0; b < btns.length; b++) {
           btns[b].addEventListener("click", function () { apply(this.getAttribute("data-lang")); });
         }
-        apply("en");
+        var __qlq = null; try { __qlq = localStorage.getItem("quenne-lang"); } catch (e) {}
+        apply(__qlq === "jp" ? "jp" : "en"); /* quenne-lang one-tap */
       })();
     </script>
 </body>
