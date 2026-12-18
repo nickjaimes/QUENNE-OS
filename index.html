@@ -1265,6 +1265,13 @@
       .langswitch button { flex: 1 1 0; font: inherit; font-weight: 800; font-size: 20px; letter-spacing: 0.03em; padding: 12px 10px; min-height: 48px; border-radius: 12px; border: 2px solid var(--gold); background: var(--navy-800); color: var(--ink); cursor: pointer; }
       .langswitch button.active { background: linear-gradient(180deg, #e8cf7a, #c9a227); color: #191300; }
       .langswitch button:focus-visible { outline: 3px solid var(--gold-bright); outline-offset: 2px; }
+
+      /* ——— The field film (seated Dec 18, 2026, founder's order) ———
+         Founder pattern: frame wrapper width:100% with a px cap, the video
+         at width:100% of the frame; never vw inside a padded container. */
+      .qos-film-frame { width: 100%; max-width: 430px; margin: 18px auto 0; line-height: 0; }
+      .qos-film-screen { width: 100%; max-width: 100%; height: auto; aspect-ratio: 9 / 16; display: block; margin: 0 auto; border: 2px solid #d4af37; border-radius: 14px; background: #000; }
+      .qos-film-cap { text-align: center; margin: 12px auto 0; max-width: 430px; font-size: 19px; color: #ffffff; }
 </style>
   </head>
   <body>
@@ -1318,6 +1325,12 @@
           <p style="margin:10px 0 0;font-size:18px;color:#cbb26a;" data-en="&amp;ldquo;Your fleet, your doors &amp;mdash; arrange them your way.&amp;rdquo;" data-jp="「あなたの艦隊、あなたの扉 ― 自分のやり方で並べよう。」">&ldquo;Your fleet, your doors &mdash; arrange them your way.&rdquo;</p>
         </div>
       </header>
+
+      <!-- THE FIELD FILM — seated Dec 18, 2026, founder's order; re-seated into the true door Dec 18, 2026 -->
+      <section aria-label="The QUENNE AI OS field film">
+        <div class="qos-film-frame"><video class="qos-film-screen" controls playsinline preload="none" poster="assets/quenne-ai-os-field-poster.jpg" src="https://nickjaimes.github.io/QUENNE-FILMS/quenne-ai-os-field.mp4"></video></div>
+        <p class="qos-film-cap" data-en="The film — QUENNE AI OS in the field. Ten seconds. Tap to play." data-jp="映画 ― フィールドのQUENNE AI OS。10秒。タップで再生。">The film &mdash; QUENNE AI OS in the field. Ten seconds. Tap to play.</p>
+      </section>
 
       <!-- ROOM 2 · FOUNDER'S WORDS & FIVE PRINCIPLES -->
       <section class="room" aria-labelledby="words-h">
